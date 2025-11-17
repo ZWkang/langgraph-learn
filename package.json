@@ -1,0 +1,66 @@
+{
+  "name": "pkg-name",
+  "type": "module",
+  "version": "0.0.1",
+  "packageManager": "pnpm@10.13.1",
+  "description": "> description:",
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": {
+    "name": "zwkang",
+    "email": "kang95630@gmail.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zwkang/pkg-name.git"
+  },
+  "bugs": "https://github.com/zwkang/pkg-name/issues",
+  "keywords": [],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/*",
+        "./dist/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsdown --watch",
+    "lint": "eslint --cache .",
+    "lint:fix": "eslint --fix .",
+    "test": "vitest run",
+    "build": "tsdown",
+    "start": "tsx src/index.ts",
+    "release": "pnpm publish",
+    "bump:version": "bumpp",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build",
+    "update:deps": "taze major -lr"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^4.16.2",
+    "bumpp": "^10.2.0",
+    "eslint": "^9.31.0",
+    "taze": "^19.1.0",
+    "tsdown": "^0.12.9",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
